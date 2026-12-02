@@ -9,10 +9,13 @@ import {
   Map,
   Presentation,
   BookOpen,
+  Lightbulb,
+  Calculator,
 } from "lucide-react";
 import { TopicNode } from "@/data/types";
 import { useProgress } from "@/context/ProgressContext";
-import { SubTopicIllustration } from "./SubTopicIllustration";
+import { DiagramIllustration } from "./DiagramIllustration";
+import { SubMiniQuiz } from "./SubMiniQuiz";
 import { SimulationRunner } from "./SimulationRunner";
 import { PresentationMode } from "@/components/presentation/PresentationMode";
 import { ConceptMapModal } from "@/components/navigation/ConceptMapModal";
@@ -27,10 +30,10 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
   const [isConceptMapOpen, setIsConceptMapOpen] = useState(false);
 
   const completed = isCompleted(topic.slug);
+  const isGeo = topic.subject === "geografi";
 
   return (
     <div className="min-h-screen bg-[#fbf8f2] pb-24">
-      {/* Sticky Top Navbar */}
       <nav className="sticky top-0 z-30 border-b border-amber-200/70 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <Link
@@ -45,7 +48,7 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
             <button
               type="button"
               onClick={() => setIsConceptMapOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-amber-400"
+              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-amber-400"
             >
               <span className="hidden sm:inline">Peta Konsep</span>
             </button>
@@ -53,9 +56,13 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
             <button
               type="button"
               onClick={() => setIsPresentationOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+              className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white transition ${
+                isGeo
+                  ? "bg-emerald-700 hover:bg-emerald-800"
+                  : "bg-blue-700 hover:bg-blue-800"
+              }`}
             >
-              <Presentation className="h-4 w-4 text-amber-400" />
+              <Presentation className="h-4 w-4 text-amber-300" />
               <span>Mode Presentasi</span>
             </button>
           </div>
@@ -63,13 +70,20 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
       </nav>
 
       {/* Hero Materi */}
-      <header className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
+      <header className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 shadow-sm sm:p-10">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-3xl">{topic.emoji}</span>
             <span
-              className={`rounded-full border px-3 py-1 text-xs font-bold ${topic.badgeClass}`}
+              className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider ${
+                isGeo
+                  ? "bg-emerald-100 text-emerald-800"
+                  : "bg-blue-100 text-blue-800"
+              }`}
             >
+              {isGeo ? "Geografi" : "Sosiologi"}
+            </span>
+            <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${topic.badgeClass}`}>
               {topic.objectName}
             </span>
             <span className="flex items-center gap-1 text-xs font-medium text-slate-500">
@@ -81,7 +95,7 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
           <h1 className="mt-4 font-serif text-3xl font-bold text-slate-900 sm:text-4xl">
             {topic.title}
           </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {topic.summary}
           </p>
 
@@ -103,67 +117,125 @@ export function MaterialClientView({ topic }: MaterialClientViewProps) {
         </div>
       </header>
 
-      {/* Isi Sub-Materi + Ilustrasi */}
-      <main className="mx-auto mt-10 max-w-5xl space-y-10 px-4 sm:px-6">
-        {topic.sections.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-amber-300 bg-amber-50/50 p-8 text-center text-sm text-slate-600">
-            Konten sub-materi lengkap untuk <strong>{topic.title}</strong> akan diisi pada <strong>Tahap 3B</strong>.
-          </div>
-        ) : (
-          topic.sections.map((section, idx) => (
-            <article
-              key={section.id}
-              className="grid items-start gap-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12"
-            >
-              <div className={`space-y-4 lg:col-span-7 ${idx % 2 === 1 ? "lg:order-2" : ""}`}>
+      {/* Sub-Materi Lengkap */}
+      <main className="mx-auto mt-8 max-w-5xl space-y-10 px-4 sm:px-6">
+        {topic.sections.map((section, idx) => (
+          <article
+            key={section.id}
+            className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8"
+          >
+            <div className="grid items-start gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
-                  Bagian {idx + 1}
+                  Submateri {idx + 1}
                 </span>
                 <h2 className="font-serif text-2xl font-bold text-slate-900">
                   {section.heading}
                 </h2>
-                <p className="text-sm font-medium text-slate-700">
-                  {section.lead}
-                </p>
 
-                <div className="space-y-3 text-sm leading-relaxed text-slate-600">
-                  {section.paragraphs.map((p, pIdx) => (
+                {/* Definisi */}
+                <div className="rounded-2xl border-l-4 border-blue-600 bg-blue-50/60 p-4 text-xs leading-relaxed text-slate-800 sm:text-sm">
+                  <strong className="text-blue-950">Definisi: </strong>
+                  {section.definition}
+                </div>
+
+                {/* Narasi Singkat */}
+                <div className="space-y-2.5 text-sm leading-relaxed text-slate-600">
+                  {section.narrative.map((p, pIdx) => (
                     <p key={pIdx}>{p}</p>
                   ))}
                 </div>
 
-                {section.keyPoints.length > 0 && (
-                  <div className="rounded-2xl bg-slate-50 p-4">
-                    <p className="text-xs font-bold text-slate-900">Poin Penting:</p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
-                      {section.keyPoints.map((kp, kIdx) => (
-                        <li key={kIdx}>✓ {kp}</li>
+                {/* Teori Tokoh */}
+                {section.theories && section.theories.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-800">
+                      <Lightbulb className="h-4 w-4 text-amber-500" />
+                      Teori Para Tokoh
+                    </p>
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {section.theories.map((t, tIdx) => (
+                        <div key={tIdx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                          <p className="text-xs font-extrabold text-slate-900">{t.figure}</p>
+                          <p className="text-[11px] font-bold text-blue-700">{t.concept}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-slate-600">{t.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Klasifikasi */}
+                {section.classifications && (
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+                    <p className="text-xs font-bold text-slate-900">
+                      {section.classifications.title}
+                    </p>
+                    <ul className="mt-2.5 space-y-2 text-xs text-slate-700">
+                      {section.classifications.items.map((item, cIdx) => (
+                        <li key={cIdx} className="leading-relaxed">
+                          <strong className="text-slate-900">{item.label}:</strong> {item.details}
+                        </li>
                       ))}
                     </ul>
                   </div>
                 )}
 
-                {section.caseStudy && (
-                  <div className="rounded-2xl border-l-4 border-amber-500 bg-amber-50/60 p-4 text-xs">
-                    <p className="font-bold text-amber-950">
-                      Studi Kasus: {section.caseStudy.title}
+                {/* Rumus */}
+                {section.formula && (
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                    <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
+                      <Calculator className="h-4 w-4" />
+                      Rumus: {section.formula.name}
                     </p>
-                    <p className="mt-1 leading-relaxed text-slate-700">
-                      {section.caseStudy.description}
+                    <p className="mt-2 rounded-xl bg-white px-4 py-2.5 font-mono text-sm font-bold text-emerald-950 shadow-xs">
+                      {section.formula.expression}
                     </p>
+                    <ul className="mt-2 space-y-1 text-[11px] text-emerald-900">
+                      {section.formula.variables.map((v, vIdx) => (
+                        <li key={vIdx}>• {v}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
+
+                {/* Poin Penting */}
+                <div className="rounded-2xl bg-slate-50 p-4">
+                  <p className="text-xs font-bold text-slate-900">Poin Penting untuk Diingat:</p>
+                  <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
+                    {section.keyPoints.map((kp, kIdx) => (
+                      <li key={kIdx}>✓ {kp}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Studi Kasus Riil */}
+                <div className="rounded-2xl border-l-4 border-amber-500 bg-amber-50/60 p-4 text-xs">
+                  <p className="font-bold text-amber-950">
+                    Studi Kasus Riil: {section.caseStudy.title}
+                  </p>
+                  <p className="mt-1 leading-relaxed text-slate-700">
+                    {section.caseStudy.description}
+                  </p>
+                </div>
               </div>
 
-              <div className={`lg:col-span-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
-                <SubTopicIllustration
+              {/* Ilustrasi Alur / Model */}
+              <div className="lg:sticky lg:top-20 lg:col-span-5">
+                <DiagramIllustration
                   illustrationKey={section.illustrationKey}
                   caption={section.illustrationCaption}
                 />
               </div>
-            </article>
-          ))
-        )}
+            </div>
+
+            {/* Kuis Mini per Subbab */}
+            <SubMiniQuiz
+              questions={section.miniQuiz}
+              sectionTitle={section.heading}
+            />
+          </article>
+        ))}
 
         {/* Simulasi Interaktif */}
         <SimulationRunner

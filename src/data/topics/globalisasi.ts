@@ -2,129 +2,224 @@ import { TopicNode } from "../types";
 
 export const globalisasiTopic: TopicNode = {
   slug: "globalisasi",
+  subject: "sosiologi",
+  order: 2,
   title: "Globalisasi",
-  shortHint: "Konektivitas lintas batas dunia",
-  objectName: "Peta Dunia & Kompas di Tengah Atlas",
+  shortHint: "Dunia tunggal, sistem dunia & glokalisasi",
+  objectName: "Bola Dunia & Kompas Kuningan di Tengah Peta",
   emoji: "🌍",
   accentColor: "#2563eb",
   badgeClass: "bg-blue-100 text-blue-800 border-blue-200",
-  parentId: null,
-  estimatedMinutes: 6,
+  parentId: "perubahan-sosial",
+  estimatedMinutes: 7,
   summary:
-    "Proses integrasi internasional yang mempertemukan ekonomi, budaya, teknologi, dan informasi lintas negara sehingga batas geografis terasa semakin tipis.",
+    "Proses terbentuknya dunia tunggal tanpa batas (borderless world) melalui integrasi ekonomi, politik, teknologi, budaya, dan respons pro maupun antiglobalisasi.",
   mapPlacement: {
-    x: 49,
-    y: 44,
-    widthPercent: 18,
+    x: 46,
+    y: 36,
+    widthPercent: 15,
     labelAnchor: "top",
     surface: "map",
   },
   learningObjectives: [
-    "Memahami konsep globalisasi dan faktor pendorong utamanya.",
-    "Menganalisis cara kerja rantai pasok global dalam kehidupan sehari-hari.",
-    "Mengevaluasi dampak pertukaran budaya serta strategi menjaga identitas lokal.",
-    "Mengukur keseimbangan antara keterbukaan pasar dan kemandirian ekonomi.",
+    "Menjelaskan definisi, 4 fenomena umum, dan 2 ciri utama globalisasi.",
+    "Menganalisis teori sistem dunia (Wallerstein) dan 4 pendekatan globalisasi kapitalisme.",
+    "Menguraikan 5 ruang lingkup globalisasi serta konsep glokalisasi.",
+    "Membedakan respons proglobalisasi dan antiglobalisasi (skeptis).",
   ],
   sections: [
     {
-      id: "hakikat-globalisasi",
-      heading: "Hakikat & Pendorong Globalisasi",
-      lead: "Dunia terhubung lebih cepat dari sebelumnya berkat revolusi transportasi dan komunikasi digital.",
-      paragraphs: [
-        "Globalisasi adalah proses meningkatnya saling ketergantungan antarnegara dalam bidang ekonomi, politik, sosial, dan budaya. Keputusan ekonomi atau tren budaya di satu belahan dunia kini dapat memengaruhi negara lain dalam hitungan jam.",
-        "Tiga pendorong utama globalisasi meliputi kemajuan teknologi informasi (internet dan satelit), penurunan biaya transportasi logistik (kapal kontainer dan penerbangan kargo), serta kesepakatan liberalisasi perdagangan antarnegara.",
+      id: "konsep-fenomena-globalisasi",
+      heading: "Konsep, Fenomena Umum & Ciri Globalisasi",
+      definition:
+        "Globalisasi adalah proses meningkatnya intensitas hubungan sosial, ekonomi, politik, dan budaya lintas batas geografis yang menghasilkan dunia tunggal tanpa batas (borderless world).",
+      narrative: [
+        "Secara historis, globalisasi berawal dari Jalur Sutra dan jalur rempah, meluas lewat Revolusi Industri, dan melesat sejak 1980-an berkat teknologi informasi serta organisasi perdagangan dunia (WTO).",
+        "Globalisasi memiliki 2 ciri utama: deteritorialisasi (aktivitas bisnis tidak lagi terikat satu wilayah negara) dan trans-nasionalisme (operasi perusahaan melampaui batas negara bangsa).",
       ],
+      theories: [
+        {
+          figure: "Roland Robertson",
+          concept: "Dunia Tunggal & Glokalisasi",
+          description:
+            "Globalisasi menghasilkan dunia tunggal yang saling bergantung, sekaligus membuka peluang budaya lokal mendunia (glokalisasi).",
+        },
+        {
+          figure: "George Ritzer",
+          concept: "Transplanetary Process & Likuiditas",
+          description:
+            "Peningkatan likuiditas dan arus multiarah orang, objek, tempat, serta informasi melintasi batas planet.",
+        },
+        {
+          figure: "Marshall McLuhan",
+          concept: "Kampung Global (Global Village)",
+          description:
+            "Media massa dan internet mengekspos peristiwa dunia seketika sehingga dunia terasa seperti satu kampung.",
+        },
+        {
+          figure: "Mauro Guillen & Douglas Kellner",
+          concept: "Jaringan Arus Global",
+          description:
+            "Pertukaran barang, jasa, uang, teknologi, ide, dan budaya melalui jaringan masyarakat global.",
+        },
+      ],
+      classifications: {
+        title: "4 Fenomena Umum Globalisasi (Sejak Pertengahan Abad ke-20)",
+        items: [
+          { label: "Revolusi Elektronika", details: "Perubahan cepat TIK menghubungkan manusia lintas benua secara instan." },
+          { label: "Ekonomi & Migrasi Lintas Negara", details: "Didorong dekolonisasi Asia–Afrika dan terbukanya arus pekerja serta barang." },
+          { label: "Ruang Pergaulan Transnasional", details: "Terbentuknya interaksi sosial melampaui batas wilayah negara." },
+          { label: "Kosmopolitanisme", details: "Keterbukaan nilai dan norma lintas bangsa sehingga hubungan sosial makin inklusif." },
+        ],
+      },
       keyPoints: [
-        "Batas ruang dan waktu menyempit (time-space compression).",
-        "Arus barang, modal, manusia, dan data bergerak lintas negara.",
-        "Perusahaan multinasional menjadi aktor utama penyebaran produksi.",
+        "3 Faktor Penyebab Globalisasi: kemajuan TIK & transportasi murah, perluasan kapitalisme (Jan Aart Scholte), dan kemenangan politik neoliberalisme (Thatcher & Reagan).",
+        "Perubahan sosial → Modernisasi → Globalisasi saling berkaitan erat.",
       ],
       caseStudy: {
-        title: "Satu Ponsel, Puluhan Negara",
+        title: "Industri Batam & Arus Investasi Asing",
         description:
-          "Sebuah smartphone dirancang di Amerika Serikat, chip-nya diproduksi di Taiwan, layarnya dibuat di Korea Selatan, baterainya memakai mineral dari berbagai benua, lalu dirakit di Tiongkok atau Vietnam sebelum dijual di Indonesia.",
+          "Peningkatan Foreign Direct Investment (FDI) di kawasan industri Batam menarik ribuan migran muda lulusan SMA dari berbagai daerah Indonesia untuk bekerja di sektor manufaktur ekspor.",
       },
-      illustrationKey: "globe-network",
-      illustrationCaption: "Jaringan konektivitas informasi dan logistik lintas benua.",
+      illustrationKey: "sos-glokalisasi",
+      illustrationCaption: "Keterhubungan arus global dengan ruang lokal di era borderless world.",
+      miniQuiz: [
+        {
+          id: "gl-q1",
+          question: "Istilah 'kampung global' (global village) akibat persebaran informasi media massa dicetuskan oleh...",
+          options: ["Karl Marx", "Marshall McLuhan", "Emile Durkheim", "Talcott Parsons"],
+          correctIndex: 1,
+          explanation: "Marshall McLuhan menyebut masyarakat dunia sebagai kampung global karena informasi menyebar hampir seketika lewat media massa.",
+        },
+      ],
     },
     {
-      id: "rantai-pasok-ekonomi",
-      heading: "Rantai Pasok Global & Perdagangan",
-      lead: "Produksi barang modern tidak lagi dilakukan di satu negara saja, melainkan terpecah mengikuti keunggulan tiap wilayah.",
-      paragraphs: [
-        "Melalui rantai pasok global (global supply chain), perusahaan membagi proses produksi ke negara dengan biaya paling efisien atau keahlian terbaik. Konsumen mendapatkan barang lebih beragam dengan harga kompetitif.",
-        "Namun, ketergantungan yang terlalu tinggi juga membawa risiko. Ketika pelabuhan utama tersendat atau terjadi krisis di satu negara pemasok, harga barang di seluruh dunia ikut melonjak.",
+      id: "sistem-dunia-pendekatan",
+      heading: "Transformasi Sistem Dunia & 4 Pendekatan Dominan",
+      definition:
+        "Dalam bentuknya yang dominan (globalisasi kapitalisme), relasi antarnegara tidak selalu setara melainkan membentuk struktur ketergantungan (dependensi) ekonomi, budaya, dan politik.",
+      narrative: [
+        "Negara berkembang sering berperan sebagai penyuplai bahan mentah dan tenaga kerja murah, sementara negara maju menguasai modal, teknologi, dan standar harga pasar internasional.",
       ],
+      theories: [
+        {
+          figure: "Immanuel Wallerstein",
+          concept: "Teori Sistem Dunia (Dependensi)",
+          description:
+            "Membagi dunia menjadi 3 zona: Negara Pusat/Core (G7), Semi-Pinggiran/Semi-Peripheral (G20), dan Pinggiran/Peripheral.",
+        },
+      ],
+      classifications: {
+        title: "4 Pendekatan Memahami Globalisasi Kapitalisme",
+        items: [
+          { label: "1. Pendekatan Sistem Global", details: "Pembagian negara Core (G7 penguasa >60% kekayaan global), Semi-Periferi (G20), dan Periferi." },
+          { label: "2. Pendekatan Budaya Global", details: "Penyeragaman budaya (homogenisasi) lewat media massa yang mengancam bahasa & etnis lokal." },
+          { label: "3. Pendekatan Politik Global", details: "Dominasi kekuatan politik global dan lembaga internasional (WTO, IMF, Bank Dunia)." },
+          { label: "4. Pendekatan Kapitalisme Global", details: "Peran besar perusahaan lintas negara: MNC (kantor cabang di banyak negara) dan TNC (satu kesatuan manajemen global)." },
+        ],
+      },
       keyPoints: [
-        "Efisiensi produksi meningkat lewat spesialisasi antarnegara.",
-        "UMKM lokal berpeluang menembus pasar ekspor lewat e-commerce.",
-        "Gangguan logistik global dapat memicu kelangkaan bahan baku.",
-      ],
-      illustrationKey: "cargo-port",
-      illustrationCaption: "Pelabuhan kontainer sebagai simpul utama perdagangan global.",
-    },
-    {
-      id: "glokalisasi-budaya",
-      heading: "Pertukaran Budaya & Strategi Glokalisasi",
-      lead: "Globalisasi tidak harus menghapus budaya lokal jika disikapi dengan adaptasi yang cerdas.",
-      paragraphs: [
-        "Arus media sosial, film, musik, dan kuliner global memperkaya wawasan masyarakat. Di sisi lain, paparan budaya asing yang masif bisa memicu homogenisasi gaya hidup dan memudarnya minat terhadap tradisi lokal.",
-        "Konsep glokalisasi (global + lokal) menjadi jalan tengah: produk atau ide global disesuaikan dengan nilai lokal, sementara budaya lokal dikemas secara modern agar diminati audiens internasional.",
-      ],
-      keyPoints: [
-        "Akulturasi sehat memperkaya kreativitas tanpa menghilangkan jati diri.",
-        "Glokalisasi memadukan standar global dengan kearifan lokal.",
-        "Literasi digital penting agar masyarakat selektif menyerap tren global.",
+        "5 Ruang Lingkup Globalisasi: Ekonomi, Politik, IPTEK, Sosial-Budaya, dan Agama.",
+        "Neoliberalisme mendorong perdagangan bebas, privatisasi BUMN, dan minimnya campur tangan negara.",
       ],
       caseStudy: {
-        title: "Batik & Kopi Nusantara di Panggung Dunia",
+        title: "Data UNESCO: Punahnya Bahasa & Etnis Lokal",
         description:
-          "Desainer muda memadukan motif batik tradisional dengan potongan busana modern, sementara kedai kopi lokal mengadopsi teknik seduh internasional untuk mengangkat biji kopi Gayo, Toraja, dan Kintamani.",
+          "Homogenisasi budaya global menyebabkan sejumlah bahasa daerah terancam punah; di Indonesia tercatat setidaknya 14 dari sekitar 127 suku bangsa telah punah akibat pergeseran budaya.",
       },
-      illustrationKey: "culture-blend",
-      illustrationCaption: "Interaksi lintas budaya melahirkan inovasi glokal.",
+      illustrationKey: "sos-sistem-dunia",
+      illustrationCaption: "Struktur ketergantungan negara Core, Semi-Periphery, dan Periphery (Immanuel Wallerstein).",
+      miniQuiz: [
+        {
+          id: "gl-q2",
+          question: "Dalam Teori Sistem Dunia Immanuel Wallerstein, negara-negara G7 yang mendominasi modal dan teknologi termasuk kategori...",
+          options: ["Peripheral", "Semi-Peripheral", "Core (Pusat)", "Glokal"],
+          correctIndex: 2,
+          explanation: "Negara Core (pusat) adalah negara industri maju seperti kelompok G7 yang mendominasi ekonomi global.",
+        },
+      ],
+    },
+    {
+      id: "respons-pro-anti-globalisasi",
+      heading: "Respons Masyarakat: Proglobalisasi vs. Antiglobalisasi",
+      definition:
+        "Respons masyarakat terbelah antara kelompok proglobalisasi yang melihatnya sebagai peluang kemakmuran, dan kelompok antiglobalisasi (skeptis) yang mewaspadai ketimpangan serta hilangnya identitas.",
+      narrative: [
+        "Kelompok proglobalisasi mendukung kerja sama multilateral seperti G20 dan gerakan lingkungan global seperti Earth Hour. Sebaliknya, kelompok skeptis muncul sejak aksi penolakan konferensi WTO di Seattle (1999) dan Genoa (2001).",
+      ],
+      classifications: {
+        title: "3 Faktor Pendorong Skeptisme Globalisasi (Cuervo-Cazurra et al.)",
+        items: [
+          { label: "Faktor Perbedaan", details: "Kerentanan kemiskinan akibat ketimpangan distribusi kekayaan antarindividu dan antarnegara." },
+          { label: "Faktor Pengaruh", details: "Ketidakmampuan negara mengontrol keputusan dari tekanan perusahaan multinasional/multilateral." },
+          { label: "Faktor Identitas", details: "Kekhawatiran terkikisnya jati diri dan budaya lokal oleh arus budaya asing." },
+        ],
+      },
+      keyPoints: [
+        "Glokalisasi ('think globally, act locally') adalah jalan tengah adaptif menghadapi globalisasi.",
+        "Globalisasi tidak bisa dihindari, sehingga kesiapan SDM dan filter budaya menjadi kunci.",
+      ],
+      caseStudy: {
+        title: "Presidensi G20 Indonesia & Gerakan Earth Hour",
+        description:
+          "Indonesia menjadi tuan rumah G20 (2022) untuk mendorong kerja sama ekonomi global (proglobalisasi), sementara gerakan Earth Hour menyatukan warga dunia mematikan lampu 1 jam demi iklim.",
+      },
+      illustrationKey: "sos-glokalisasi",
+      illustrationCaption: "Keseimbangan sikap kritis: terbuka pada inovasi global sambil menjaga jati diri lokal.",
+      miniQuiz: [
+        {
+          id: "gl-q3",
+          question: "Sikap 'think globally, act locally' yang memadukan potensi budaya lokal dengan standar global disebut...",
+          options: ["Westernisasi", "Glokalisasi", "Homogenisasi", "Deteritorialisasi"],
+          correctIndex: 1,
+          explanation: "Glokalisasi (Roland Robertson) mengadaptasi pengaruh global dalam konteks lokal agar budaya lokal ikut mendunia.",
+        },
+      ],
     },
   ],
-  simulationId: "globalisasi-supply-chain",
-  simulationTitle: "Simulasi Rantai Pasok Global",
+  simulationId: "sos-globalisasi-glokalisasi",
+  simulationTitle: "Simulasi Keseimbangan Glokalisasi & Pasar Bebas",
   simulationDescription:
-    "Uji bagaimana keterbukaan impor dan adopsi infrastruktur digital memengaruhi efisiensi rantai pasok serta kemandirian produk lokal.",
+    "Atur tingkat keterbukaan pasar global dan kekuatan inovasi budaya/UMKM lokal untuk melihat ketahanan ekonomi nasional.",
   slides: [
     {
-      id: "glob-s1",
+      id: "gl-s1",
+      type: "definition",
       badge: "Konsep Inti",
-      title: "Apa Itu Globalisasi?",
+      title: "Globalisasi & Dunia Tanpa Batas",
       points: [
-        "Integrasi ekonomi, teknologi, dan budaya lintas batas negara.",
-        "Didorong oleh internet, logistik kontainer, dan perdagangan bebas.",
-        "Membuat peristiwa di satu negara cepat berdampak ke seluruh dunia.",
+        "Globalisasi: proses menuju dunia tunggal yang saling bergantung (Robertson).",
+        "2 Ciri Utama: Deteritorialisasi dan Trans-nasionalisme.",
+        "4 Fenomena Umum: revolusi elektronika, migrasi lintas negara, ruang transnasional, kosmopolitanisme.",
       ],
-      takeaway: "Globalisasi bukan sekadar tren, melainkan sistem keterhubungan dunia modern.",
-      illustrationKey: "globe-network",
+      highlight: "Jarak geografis tidak lagi membatasi interaksi ekonomi, informasi, dan budaya.",
+      illustrationKey: "sos-glokalisasi",
     },
     {
-      id: "glob-s2",
-      badge: "Ekonomi",
-      title: "Rantai Pasok Global",
+      id: "gl-s2",
+      type: "theories",
+      badge: "Teori Sistem Dunia",
+      title: "Dependensi: Core, Semi-Periferi & Periferi",
       points: [
-        "Satu produk sering kali melibatkan bahan baku dan perakitan dari banyak negara.",
-        "Menekan biaya produksi dan memperluas pilihan konsumen.",
-        "Rentan terhadap krisis logistik jika ketergantungan impor terlalu tinggi.",
+        "Immanuel Wallerstein membagi dunia ke dalam 3 zona ketergantungan.",
+        "Core (G7): menguasai modal, teknologi, dan keputusan ekonomi global.",
+        "Semi-Periferi (G20) & Periferi: kerap menjadi pemasok bahan mentah dan tenaga kerja.",
       ],
-      takeaway: "Keterbukaan pasar perlu diimbangi penguatan industri dalam negeri.",
-      illustrationKey: "cargo-port",
+      highlight: "Perusahaan MNC dan TNC menjadi aktor penggerak kapitalisme global.",
+      illustrationKey: "sos-sistem-dunia",
     },
     {
-      id: "glob-s3",
-      badge: "Sosial Budaya",
-      title: "Menjaga Jati Diri lewat Glokalisasi",
+      id: "gl-s3",
+      type: "classification",
+      badge: "Respons Masyarakat",
+      title: "Proglobalisasi vs. Antiglobalisasi",
       points: [
-        "Arus budaya global membuka wawasan sekaligus menantang tradisi lokal.",
-        "Glokalisasi mengemas kearifan lokal agar relevan di pasar dunia.",
-        "Sikap kritis dan literasi digital mencegah konsumerisme berlebihan.",
+        "Proglobalisasi: mendukung kerja sama multilateral (G20, PBB), ekspor-impor, dan gerakan iklim (Earth Hour).",
+        "Antiglobalisasi (Skeptis): dipicu 3 faktor — Perbedaan (ketimpangan), Pengaruh (dominasi asing), dan Identitas.",
+        "Solusi adaptif: Glokalisasi (berpikir global, bertindak lokal).",
       ],
-      takeaway: "Berpikir global, tetap berakar pada nilai dan potensi lokal.",
-      illustrationKey: "culture-blend",
+      highlight: "Sikap selektif dan penguatan SDM mengubah ancaman globalisasi menjadi peluang.",
+      illustrationKey: "sos-glokalisasi",
     },
   ],
 };

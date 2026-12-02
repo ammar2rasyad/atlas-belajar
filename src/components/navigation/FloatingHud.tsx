@@ -3,22 +3,28 @@
 import React from "react";
 import { Map, Eye, EyeOff, Compass } from "lucide-react";
 import { TOPICS } from "@/data";
+import { SubjectId } from "@/data/types";
 import { useProgress } from "@/context/ProgressContext";
 
 interface FloatingHudProps {
+  activeSubject: "all" | SubjectId;
+  onChangeSubject: (subject: "all" | SubjectId) => void;
   onOpenConceptMap: () => void;
 }
 
-export function FloatingHud({ onOpenConceptMap }: FloatingHudProps) {
+export function FloatingHud({
+  activeSubject,
+  onChangeSubject,
+  onOpenConceptMap,
+}: FloatingHudProps) {
   const { completedSlugs, showLabels, toggleLabels } = useProgress();
   const total = TOPICS.length;
   const done = completedSlugs.length;
-  const percent = Math.round((done / total) * 100);
+  const percent = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return (
     <>
-      {/* Header Judul & Progres di Kiri Atas */}
-      <header className="fixed left-4 top-4 z-30 flex items-center gap-3 rounded-2xl border border-amber-200/30 bg-slate-950/80 px-4 py-2.5 text-white shadow-xl backdrop-blur-md">
+      <header className="fixed left-4 top-4 z-30 flex items-center gap-3 rounded-2xl border border-amber-200/30 bg-slate-950/85 px-4 py-2.5 text-white shadow-xl backdrop-blur-md">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300">
           <Compass className="h-5 w-5" />
         </div>
@@ -40,13 +46,37 @@ export function FloatingHud({ onOpenConceptMap }: FloatingHudProps) {
         </div>
       </header>
 
-      {/* Tombol Aksi di Kanan Atas */}
+      {/* Filter 2 Mata Pelajaran di Tengah Atas (Desktop) / Bawah Header (Mobile) */}
+      <div className="fixed left-1/2 top-20 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-slate-950/85 p-1 shadow-xl backdrop-blur-md lg:top-4">
+        {[
+          { id: "all", label: "Semua (9)" },
+          { id: "sosiologi", label: "📘 Sosiologi (5)" },
+          { id: "geografi", label: "🌏 Geografi (4)" },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => onChangeSubject(tab.id as "all" | SubjectId)}
+            className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+              activeSubject === tab.id
+                ? tab.id === "geografi"
+                  ? "bg-emerald-500 text-slate-950"
+                  : tab.id === "sosiologi"
+                  ? "bg-blue-500 text-white"
+                  : "bg-amber-400 text-slate-950"
+                : "text-slate-300 hover:text-white"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       <div className="fixed right-4 top-4 z-30 flex items-center gap-2">
         <button
           type="button"
           onClick={toggleLabels}
-          className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/80 px-3.5 py-2.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition hover:bg-slate-900"
-          title={showLabels ? "Sembunyikan label panduan" : "Tampilkan label panduan"}
+          className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/85 px-3.5 py-2.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition hover:bg-slate-900"
         >
           {showLabels ? (
             <>
@@ -68,11 +98,6 @@ export function FloatingHud({ onOpenConceptMap }: FloatingHudProps) {
         >
           <span>Peta Konsep</span>
         </button>
-      </div>
-
-      {/* Petunjuk singkat di bagian bawah */}
-      <div className="pointer-events-none fixed bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/15 bg-slate-950/75 px-4 py-1.5 text-center text-xs text-slate-200 backdrop-blur-md">
-        Klik objek di atas peta atau meja untuk membuka materi lengkap
       </div>
     </>
   );
