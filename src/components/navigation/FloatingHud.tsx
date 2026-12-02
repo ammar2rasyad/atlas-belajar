@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import { Map, Eye, EyeOff, Compass } from "lucide-react";
+import Link from "next/link";
+import { Map, Eye, EyeOff, Compass, GraduationCap } from "lucide-react";
 import { TOPICS } from "@/data";
 import { SubjectId } from "@/data/types";
 import { useProgress } from "@/context/ProgressContext";
+
 
 interface FloatingHudProps {
   activeSubject: "all" | SubjectId;
@@ -90,6 +92,13 @@ export function FloatingHud({
             </>
           )}
         </button>
+        <Link
+          href="/kuis"
+          className="flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:bg-emerald-500"
+        >
+          <GraduationCap className="h-4 w-4" />
+          <span>Kuis</span>
+        </Link>
 
         <button
           type="button"
